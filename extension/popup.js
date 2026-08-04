@@ -13,9 +13,32 @@ chrome.runtime.sendMessage({ type: "GET_STATUS" }, (res) => {
   render(!!res?.active);
 });
 
-toggleBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ type: "GET_STATUS" }, (res) => {
+function requestScreenshotPermission() {
+  // `activeTab` only grants captureVisibleTab for the instant the user
+  // clicked the extension icon — it expires before our next timer
+  // tick. Requesting `<all_urls>` as an *optional* permission here
+  // (inside this click handler, so it's still a user gesture) makes
+  // the grant persistent, so screenshots keep working for the whole
+  // session instead of silently failing after the first capture.
+  return new Promise((resolve) => {
+    chrome.permissions.request({ origins: ["<all_urls>"] }, (granted) => {
+      resolve(granted);
+    });
+  });
+}
+
+toggleBtn.addEventListener("click", async () => {
+  chrome.runtime.sendMessage({ type: "GET_STATUS" }, async (res) => {
     const next = !res?.active;
+
+    if (next) {
+      const granted = await requestScreenshotPermission();
+      if (!granted) {
+        statusEl.textContent =
+          "Screenshot permission denied — click/scroll/nav will still be tracked.";
+      }
+    }
+
     chrome.runtime.sendMessage({ type: "SET_ACTIVE", active: next }, () => {
       render(next);
     });
