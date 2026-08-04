@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        width: 240px;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      .status {
+        font-size: 12px;
+        margin-bottom: 10px;
+        color: #555;
+      }
+      .status.on {
+        color: #2e7d32;
+        font-weight: 600;
+      }
+      button {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 6px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      #toggleBtn {
+        background: #1565c0;
+        color: white;
+      }
+      #toggleBtn.stop {
+        background: #c62828;
+      }
+      #clearBtn {
+        background: #eee;
+        color: #333;
+      }
+      small {
+        display: block;
+        margin-top: 8px;
+        color: #888;
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Visual AI Agent</h1>
+    <div id="status" class="status">Checking status…</div>
+    <button id="toggleBtn">Start Monitoring</button>
+    <button id="clearBtn">Clear My Data</button>
+    <small
+      >Monitoring only runs while you keep it on, and only in this
+      browser. You can stop and clear data anytime.</small
+    >
+    <script src="popup.js"></script>
+  </body>
+</html>
